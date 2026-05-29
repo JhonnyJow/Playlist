@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CADASTRO DE MÚSICAS</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; }
+        input { padding: 5px; width: 250px; display: block; margin-bottom: 10px; }
+        button { padding: 5px 15px; cursor: pointer; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f4f4f4; margin: 5px 0; padding: 10px; border-radius: 4px; width: 300px; }
+        .erro { color: rgba(255, 0, 0, 0.555); font-weight: bold; margin-bottom: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<h2>Cadastro de Músicas</h2>
+
+<div id="mensagemErro" class="erro">Esta música já foi cadastrada para esta banda!</div>
+
+<form id="formMusica">
+    <label for="banda">Banda:</label>
+    <input type="text" id="banda" name="banda" placeholder="Digite o nome da banda" required>
+
+    <label for="musica">Música:</label>
+    <input type="text" id="musica" name="musica" placeholder="Digite o nome da música" required>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<h3>Músicas Cadastradas:</h3>
+<ul id="listaMusicas"></ul>
+
+<script>
+    let bibliotecaMusicas = [];
+
+    let form = document.getElementById('formMusica');
+    let inputBanda = document.getElementById('banda');
+    let inputMusica = document.getElementById('musica');
+    let listaHTML = document.getElementById('listaMusicas');
+    let mensagemErro = document.getElementById('mensagemErro');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        
+        let nomeBanda = inputBanda.value.trim();
+        let nomeMusica = inputMusica.value.trim();
+
+            let musicaJaExiste = bibliotecaMusicas.some(function(item) {
+            return item.musica.toLowerCase() === nomeMusica.toLowerCase() && 
+                   item.banda.toLowerCase() === nomeBanda.toLowerCase();
+        });
+
+        
+        if (musicaJaExiste) {
+            mensagemErro.style.display = 'block';
+            return; 
+        }
+
+        
+        mensagemErro.style.display = 'none';
+
+        let novaMusica = {
+            banda: nomeBanda,
+            musica: nomeMusica
+        };
+
+        bibliotecaMusicas.push(novaMusica);
+        atualizarListaNaTela();
+        form.reset();
+    });
+
+    function atualizarListaNaTela() {
+        listaHTML.innerHTML = '';
+        bibliotecaMusicas.forEach(function(item) {
+            let li = document.createElement('li');
+            li.innerHTML = `<strong>${item.banda}</strong> - ${item.musica}`;
+            listaHTML.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
