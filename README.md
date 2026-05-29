@@ -1,0 +1,1 @@
+Projeto simples de cadastro de músicas desenvolvido com HTML, CSS interno e JavaScript. O sistema permite inserir o nome da banda e da música, exibindo os itens em uma lista na tela e impedindo cadastros duplicados. IAs como Gemini e GPT foram utilizadas como apoio na construção de parte da estrutura HTML.
